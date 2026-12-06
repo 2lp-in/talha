@@ -1,6 +1,6 @@
 [package]
 name = "talha"
-version = "0.0.2-dev.3+20261206.25d3df5"
+version = "0.1.0-dev.4+20261206.7272292"
 edition = "2024"
 description = "Serviço headless em Rust para conversão modular de arquivos via pipelines do Mocambo"
 license = "GPL-3.0"

@@ -88,3 +88,5 @@ CLI local embutida:
 - `talha serve [--config presets.toml]`
 - `talha convert --preset <id> <arquivo> [-o <destino>] [--config presets.toml]`
 - `talha presets [--config presets.toml]`
+
+> **Status:** Fase 9 concluída (`v1` headless + backends `image`, `media`, `pdf`).
