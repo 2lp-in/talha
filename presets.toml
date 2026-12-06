@@ -1,0 +1,60 @@
+[server]
+bind_addr = "0.0.0.0:7910"
+work_dir = "/tmp/talha-jobs"
+light_concurrency = 4
+heavy_concurrency = 1
+max_input_bytes = 2147483648
+
+[presets.to-jpg]
+backend = "image"
+resource_class = "light"
+folder = "Talha/to-jpg"
+output_format = "jpg"
+quality = 88
+max_dimension = 0
+strip_metadata = true
+
+[presets.to-webp]
+backend = "image"
+resource_class = "light"
+folder = "Talha/to-webp"
+output_format = "webp"
+quality = 85
+strip_metadata = true
+
+[presets.to-png]
+backend = "image"
+resource_class = "light"
+folder = "Talha/to-png"
+output_format = "png"
+strip_metadata = true
+
+[presets.to-mp3]
+backend = "media"
+resource_class = "heavy"
+folder = "Talha/to-mp3"
+ffmpeg_args = ["-vn", "-c:a", "libmp3lame", "-q:a", "2"]
+output_ext = "mp3"
+
+[presets.video-compact]
+backend = "media"
+resource_class = "heavy"
+folder = "Talha/video-compact"
+ffmpeg_args = ["-c:v", "libx264", "-preset", "medium", "-crf", "24", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]
+output_ext = "mp4"
+
+[presets.pdf-to-jpg]
+backend = "pdf"
+resource_class = "heavy"
+folder = "Talha/pdf-to-jpg"
+mode = "rasterize"
+dpi = 150
+output_format = "jpg"
+quality = 88
+
+[presets.pdf-compress]
+backend = "pdf"
+resource_class = "light"
+folder = "Talha/pdf-compress"
+mode = "compress"
+pdf_setting = "ebook"

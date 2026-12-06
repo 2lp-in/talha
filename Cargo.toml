@@ -1,11 +1,66 @@
 [package]
 name = "talha"
-version = "0.0.2-dev.2+20261206.41a3afd"
+version = "0.0.2-dev.3+20261206.25d3df5"
 edition = "2024"
 description = "Serviço headless em Rust para conversão modular de arquivos via pipelines do Mocambo"
 license = "GPL-3.0"
 
+[workspace]
+members = [
+    "crates/talha-core",
+    "crates/talha-backend-image",
+    "crates/talha-backend-media",
+    "crates/talha-backend-pdf",
+]
+resolver = "2"
+
+[workspace.dependencies]
+talha-core = { path = "crates/talha-core" }
+talha-backend-image = { path = "crates/talha-backend-image" }
+talha-backend-media = { path = "crates/talha-backend-media" }
+talha-backend-pdf = { path = "crates/talha-backend-pdf" }
+axum = "0.8"
+bytes = "1"
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+http = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+mime_guess = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tar = "0.4"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io"] }
+toml = "0.8"
+tower = "0.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+
+[features]
+default = ["backend-image", "backend-media", "backend-pdf"]
+backend-image = ["dep:talha-backend-image"]
+backend-media = ["dep:talha-backend-media"]
+backend-pdf = ["dep:talha-backend-pdf"]
+
 [dependencies]
+talha-core = { workspace = true }
+talha-backend-image = { workspace = true, optional = true }
+talha-backend-media = { workspace = true, optional = true }
+talha-backend-pdf = { workspace = true, optional = true }
+axum = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true }
+serde_json = { workspace = true }
+tar = { workspace = true }
+tempfile = { workspace = true }
+tower = { workspace = true }
 
 [profile.release]
 opt-level = 3

@@ -1,0 +1,26 @@
+services:
+  talha:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: talha
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      - TALHA_CONFIG=/app/presets.toml
+      - TALHA_BIND_ADDR=0.0.0.0:7910
+      - TALHA_WORK_DIR=/tmp/talha-jobs
+      - TALHA_INTERNAL_TOKEN=${TALHA_INTERNAL_TOKEN:-}
+    tmpfs:
+      - /tmp/talha-jobs:rw,nosuid,nodev,size=4g
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/7910"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - infra_net
+
+networks:
+  infra_net:
+    external: true

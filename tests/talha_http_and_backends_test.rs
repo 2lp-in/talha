@@ -1,4 +1,4 @@
-use axum::body::{to_bytes, Body};
+use axum::body::{Body, to_bytes};
 use axum::http::{Request, StatusCode};
 use image::{ImageFormat, Rgba, RgbaImage};
 use serde_json::Value;
@@ -255,7 +255,10 @@ async fn test_convert_image_resize_and_temp_cleanup() {
     let remaining = std::fs::read_dir(&work_dir)
         .map(|it| it.count())
         .unwrap_or(0);
-    assert_eq!(remaining, 0, "work_dir deve ficar vazio após conclusão do stream");
+    assert_eq!(
+        remaining, 0,
+        "work_dir deve ficar vazio após conclusão do stream"
+    );
 }
 
 #[tokio::test]
@@ -329,7 +332,10 @@ async fn test_convert_media_audio_and_pdf_backends() {
         let name = e.path().unwrap().to_string_lossy().to_string();
         let mut data = Vec::new();
         std::io::Read::read_to_end(&mut e, &mut data).unwrap();
-        assert!(data.starts_with(&[0xFF, 0xD8]), "entrada {name} deve ser JPEG");
+        assert!(
+            data.starts_with(&[0xFF, 0xD8]),
+            "entrada {name} deve ser JPEG"
+        );
         entry_names.push(name);
     }
     assert_eq!(entry_names.len(), 2);

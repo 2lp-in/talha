@@ -1,0 +1,13 @@
+[package]
+name = "talha-backend-image"
+version = "0.0.2-dev.3+20261206.25d3df5"
+edition = "2024"
+license = "GPL-3.0"
+
+[dependencies]
+talha-core = { workspace = true }
+image = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
