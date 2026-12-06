@@ -1,0 +1,15 @@
+[package]
+name = "talha"
+version = "0.0.1-dev.1+20261206.0000000"
+edition = "2024"
+description = "Serviço headless em Rust para conversão modular de arquivos via pipelines do Mocambo"
+license = "GPL-3.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
